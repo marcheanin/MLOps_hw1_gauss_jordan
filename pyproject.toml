@@ -1,0 +1,62 @@
+[build-system]
+# scikit-build-core - современная система сборки для C++ расширений Python
+# pybind11 - для создания биндингов
+requires = ["scikit-build-core>=0.5", "pybind11>=2.11"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "gauss_jordan"
+version = "0.1.0"
+description = "Gauss-Jordan elimination method implemented in C++ with Python bindings"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Student", email = "student@example.com"}
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: C++",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+keywords = ["linear-algebra", "gauss-jordan", "matrix", "solver"]
+
+# Зависимости для работы пакета
+dependencies = [
+    "numpy>=1.20",
+]
+
+[project.optional-dependencies]
+# Зависимости для тестирования
+test = [
+    "pytest>=7.0",
+    "numpy>=1.20",
+]
+
+[project.urls]
+Homepage = "https://github.com/student/gauss-jordan"
+
+# Настройки scikit-build-core
+[tool.scikit-build]
+# Минимальная версия CMake
+cmake.minimum-version = "3.15"
+
+# Директория с исходниками
+cmake.source-dir = "."
+
+# Тип сборки
+cmake.build-type = "Release"
+
+# Имя wheel
+wheel.packages = ["gauss_jordan"]
+
+# Установить скомпилированный модуль в пакет
+wheel.install-dir = "gauss_jordan"
+
